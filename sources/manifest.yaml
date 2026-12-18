@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Test Data. Proprietary: see LICENSE.
+# Public sources used in tests. They are NOT committed: tools/fetch_sources.py downloads them into downloads/ (ignored by Git) and
+# records each file's SHA-256 in sources/lock.yaml on first download; later downloads must match. "licence" is what we understand;
+# every entry with verified: false must be checked before the file is used beyond internal testing or redistributed.
+sources:
+  # Ontologies
+  - {id: fibo, kind: ontology, title: "FIBO (EDM Council)", url: "https://github.com/edmcouncil/fibo/archive/refs/heads/master.zip", licence: MIT, verified: true, note: "licence from the GitHub repository"}
+  - {id: firo, kind: ontology, title: "FIRO-H, Financial Industry Regulatory Ontology (GRCTC)", url: "https://raw.githubusercontent.com/GRCTC/FIRO/master/FIRO-H_v1_0.owl", licence: Apache-2.0, verified: true, note: "regulatory requirements; last updated 2016"}
+  - {id: dpv-risk, kind: ontology, title: "DPV RISK extension (W3C DPVCG), ISO 31000 based", url: "https://w3id.org/dpv/risk", licence: "W3C Community Group (verify)", verified: false}
+  - {id: odrl, kind: ontology, title: "ODRL 2.2 vocabulary (W3C Recommendation)", url: "https://www.w3.org/ns/odrl/2/ODRL22.ttl", licence: "W3C document licence (verify)", verified: false}
+  - {id: prov-o, kind: ontology, title: "PROV-O (W3C)", url: "https://www.w3.org/ns/prov-o", licence: "W3C document licence (verify)", verified: false}
+  - {id: org, kind: ontology, title: "W3C Organization Ontology", url: "https://www.w3.org/ns/org.ttl", licence: "W3C document licence (verify)", verified: false}
+  - {id: oscal-800-53, kind: controls, title: "NIST SP 800-53 rev 5 catalog in OSCAL", url: "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json", licence: "US government work (verify)", verified: false}
+  # Regulations
+  - {id: dora, kind: regulation, title: "Regulation (EU) 2022/2554 (DORA)", url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj", licence: "EU reuse with attribution (verify)", verified: false}
+  - {id: eu-ai-act, kind: regulation, title: "Regulation (EU) 2024/1689 (AI Act)", url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", licence: "EU reuse with attribution (verify)", verified: false}
+  - {id: gdpr, kind: regulation, title: "Regulation (EU) 2016/679 (GDPR)", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", licence: "EU reuse with attribution (verify)", verified: false}
+  - {id: bcbs-239, kind: regulation, title: "BCBS 239: Principles for effective risk data aggregation and risk reporting", url: "https://www.bis.org/publ/bcbs239.pdf", licence: "BIS: reproduction with source (verify)", verified: false}
+  - {id: sr-11-7, kind: regulation, title: "SR 11-7: Guidance on Model Risk Management (attachment)", url: "https://www.federalreserve.gov/supervisionreg/srletters/sr1107a1.pdf", licence: "US government work (verify)", verified: false}
+  - {id: osfi-e-23, kind: regulation, title: "OSFI Guideline E-23: Model Risk Management", url: "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library", licence: "Government of Canada terms (verify; commercial use may need permission)", verified: false, note: "find the E-23 page from the guidance library; English and French"}
+  # Entities and graphs
+  - {id: gleif-lei, kind: entities, title: "GLEIF LEI golden copy (Level 1 and Level 2)", url: "https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy", licence: CC0-1.0, verified: false, note: "landing page; pick the latest LEI-CDF and RR-CDF files"}
+  - {id: ldbc-finbench, kind: benchmark, title: "LDBC FinBench", url: "https://github.com/ldbc/ldbc_finbench_docs", licence: "Apache-2.0 (verify)", verified: false}

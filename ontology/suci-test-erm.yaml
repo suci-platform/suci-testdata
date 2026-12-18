@@ -1,0 +1,102 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Test Data. Proprietary: see LICENSE.
+# Sūci test ontology, ERM module (LinkML): enterprise risk management and policy governance in a bank. Its concepts follow the
+# vocabulary of ISO 31000 and COSO ERM (risk, appetite, tolerance, assessment, treatment, lines of defence), written in our own words;
+# it maps to open ontologies where they overlap: DPV RISK (ISO 31000 based), ODRL (policy rules), FIRO (regulatory requirements),
+# W3C ORG. The mappings are to be verified against the versions in sources/manifest.yaml.
+id: https://ns.suci.example/test/erm
+name: suci_test_erm
+title: Sūci test ontology, ERM module
+version: 0.1.0
+license: Proprietary (see LICENSE)
+prefixes:
+  linkml: https://w3id.org/linkml/
+  suci: https://ns.suci.example/test#
+  risk: https://w3id.org/dpv/risk#
+  dpv: https://w3id.org/dpv#
+  odrl: http://www.w3.org/ns/odrl/2/
+  skos: http://www.w3.org/2004/02/skos/core#
+default_prefix: suci
+default_range: string
+imports:
+  - linkml:types
+  - suci-test
+
+classes:
+  RiskCategory:
+    description: A node of the bank's risk taxonomy (Credit > Counterparty; Operational > Third party > ICT).
+    exact_mappings: [skos:Concept]
+    slots: [code, title, broader]
+  Risk:
+    description: A specific risk the bank has identified, in a category, owned by a role.
+    close_mappings: [dpv:Risk]
+    slots: [risk_id, title, category, owner, inherent_rating, residual_rating, controls]
+  RiskAppetiteStatement:
+    is_a: Document
+    description: The board-approved statement of how much risk the bank accepts, per category.
+    slots: [metrics]
+  AppetiteMetric:
+    description: A measurable indicator of appetite (a KRI) with its thresholds.
+    slots: [metric_id, title, category, unit, appetite, tolerance, limit_value, direction, reported_to]
+    slot_usage:
+      appetite: {required: true}
+      limit_value: {required: true}
+  RiskAssessment:
+    description: A risk and control self-assessment (RCSA) of a risk at a date.
+    slots: [assessed_risk, assessed_on, likelihood, impact, assessor, line]
+  PolicyException:
+    description: A time-limited, approved departure from a policy (a waiver).
+    close_mappings: [odrl:Permission]
+    slots: [policy, reason, approved_by, valid_until]
+  Issue:
+    description: A finding (audit, examination, self-identified) with an owner and a due date.
+    slots: [issue_id, title, raised_by, severity, owner, due, related_controls, status]
+  LossEvent:
+    description: An operational risk event with a financial impact.
+    slots: [event_id, category, occurred_on, gross_loss, currency, root_cause]
+
+enums:
+  Rating:
+    permissible_values: {LOW: {}, MEDIUM: {}, HIGH: {}, CRITICAL: {}}
+  LineOfDefence:
+    permissible_values: {FIRST: {description: Business and operations}, SECOND: {description: Risk and compliance}, THIRD: {description: Internal audit}}
+  Direction:
+    permissible_values: {ABOVE_IS_WORSE: {}, BELOW_IS_WORSE: {}}
+  IssueStatus:
+    permissible_values: {OPEN: {}, IN_REMEDIATION: {}, CLOSED: {}, OVERDUE: {}}
+
+slots:
+  code: {pattern: "^[A-Z]{2,4}(-[A-Z0-9]{2,6})*$"}
+  broader: {range: RiskCategory}
+  risk_id: {pattern: "^R-[0-9]{4}$", identifier: true}
+  category: {range: RiskCategory}
+  inherent_rating: {range: Rating}
+  residual_rating: {range: Rating}
+  controls: {range: Control, multivalued: true}
+  metrics: {range: AppetiteMetric, multivalued: true}
+  metric_id: {pattern: "^KRI-[A-Z]{2}-[0-9]{2}$"}
+  unit: {}
+  appetite: {range: decimal}
+  tolerance: {range: decimal}
+  limit_value: {range: decimal}
+  direction: {range: Direction}
+  reported_to: {range: Committee}
+  assessed_risk: {range: Risk}
+  assessed_on: {range: date}
+  likelihood: {range: Rating}
+  impact: {range: Rating}
+  assessor: {range: Role}
+  line: {range: LineOfDefence}
+  policy: {range: Policy}
+  reason: {}
+  approved_by: {range: Role}
+  valid_until: {range: date}
+  issue_id: {pattern: "^ISS-[0-9]{4}$"}
+  raised_by: {}
+  severity: {range: Rating}
+  due: {range: date}
+  related_controls: {range: Control, multivalued: true}
+  status: {range: IssueStatus}
+  event_id: {pattern: "^LE-[0-9]{4}$"}
+  occurred_on: {range: date}
+  gross_loss: {range: decimal}
+  root_cause: {}

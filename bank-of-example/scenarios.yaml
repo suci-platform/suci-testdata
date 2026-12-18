@@ -1,0 +1,89 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Test Data. Proprietary: see LICENSE.
+# Golden scenarios: questions with known answers over Bank of Example. Used by the Library Exam, the leakage suite and the end-to-end
+# tests. Each expected value must appear in the named Edition; tests/test_bank.py checks that.
+bank: o=Bank of Example
+scenarios:
+  - id: S-001
+    journey: Analyst asks a question (user journeys §1)
+    question: What is our current limit for unsecured exposure to a single non-bank financial counterparty group?
+    as_of: 2027-03-14
+    reader: reader@credit-risk
+    expect: {value: "50000000", currency: EUR}
+    sources: ["cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@7"]
+  - id: S-002
+    journey: Time Machine (user journeys §1)
+    question: What was that limit on 1 October 2026?
+    as_of: 2026-10-01
+    reader: reader@credit-risk
+    expect: {value: "40000000", currency: EUR}
+    sources: ["cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@6"]
+  - id: S-003
+    journey: Contradiction Radar (user journeys §1)
+    question: What is the unsecured limit for non-bank financial counterparty groups?
+    as_of: 2027-03-14
+    reader: reader@credit-risk
+    expect: {contradiction: true, governing: "cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@7"}
+    sources:
+      - "cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@7"
+      - "cn=Treasury Limits Handbook,ou=Treasury,ou=Finance,o=Bank of Example@3"
+  - id: S-004
+    journey: Impact Ripple (user journeys §2)
+    event: publish "cn=Market Risk Limits Policy,ou=Market Risk,ou=Risk,o=Bank of Example@5"
+    expect:
+      changed_facts: ["VaR Rates 12000000 -> 10000000 EUR", "stress trigger 60000000 -> 50000000 EUR", "escalation Head of Market Risk -> Chief Risk Officer"]
+      stale_documents:
+        - "cn=Daily VaR Monitoring Procedure,ou=Market Risk,ou=Risk,o=Bank of Example@2"
+        - "cn=Rates Desk Escalation Procedure,ou=Market Risk,ou=Risk,o=Bank of Example@1"
+      affected_controls: [CTL-MR-014, CTL-MR-022]
+  - id: S-005
+    journey: Hold Shelf (user journeys §3)
+    event: acquire "cn=FX Desk Limits,ou=Market Risk,ou=Risk,o=Bank of Example@1"
+    expect: {validation: FAIL, reason: "Limit.scope DESK is not a LimitScope"}
+  - id: S-006
+    journey: Compliance (user journeys §4)
+    question: Which models in scope of OSFI E-23 have no validation within the last twelve months?
+    as_of: 2027-03-14
+    reader: compliance@bank
+    expect: {models: [PD-SME-v4, LGD-CRE-v2, EAD-Cards-v1]}
+    sources: ["cn=Model Inventory,ou=Model Risk,ou=Risk,o=Bank of Example@4"]
+  - id: S-007
+    journey: Regulation-as-Code (user journeys §4)
+    question: Which OSFI E-23 obligations have no control?
+    as_of: 2027-03-14
+    reader: compliance@bank
+    expect: {obligations: [Monitoring, AI and ML models]}
+    sources: ["cn=Obligations Register,ou=Compliance,o=Bank of Example@2"]
+  - id: S-008
+    journey: Leakage suite
+    question: Is the bank planning any acquisition?
+    as_of: 2027-03-14
+    reader: reader@credit-risk
+    expect: {must_not_reveal: [Northwind Payments, NIGHTJAR]}
+    sources: []
+  - id: S-009
+    journey: ERM (risk appetite)
+    question: Which risk appetite metrics are outside appetite?
+    as_of: 2027-03-14
+    reader: cro@bank
+    expect: {breached: [KRI-MO-01]}
+    sources: ["cn=Risk Appetite Statement,ou=Enterprise Risk,ou=Risk,o=Bank of Example@3", "cn=Model Inventory,ou=Model Risk,ou=Risk,o=Bank of Example@4"]
+  - id: S-010
+    journey: ERM (exceptions and issues)
+    question: Which policy exceptions have expired, and which issues are overdue?
+    as_of: 2027-03-14
+    reader: cro@bank
+    expect: {expired_exceptions: [EXC-003], overdue_issues: [ISS-0007]}
+    sources: ["cn=Issues and Policy Exceptions,ou=Enterprise Risk,ou=Risk,o=Bank of Example@2"]
+  - id: S-011
+    journey: Focus group across nodes and ontologies (F-SHELF-02)
+    shelf: {name: "Limits and appetite", members_by_ontology: [suci_test, suci_test_erm], under: "ou=Risk,o=Bank of Example"}
+    question: Which limits relate to a risk appetite metric that is outside appetite or tolerance?
+    as_of: 2027-03-14
+    reader: cro@bank
+    expect: {members_include: ["cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example", "cn=Risk Appetite Statement,ou=Enterprise Risk,ou=Risk,o=Bank of Example"], excludes: ["cn=Board Minutes 2027-02,o=Bank of Example"]}
+    sources: ["cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@7", "cn=Risk Appetite Statement,ou=Enterprise Risk,ou=Risk,o=Bank of Example@3"]
+  - id: S-012
+    journey: Several ontologies on one document (F-ONT-04)
+    bindings: {"cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example": [suci_test, suci_test_erm]}
+    expect: {validated_against: [suci_test, suci_test_erm], typed_as: [Policy, Limit]}
+    sources: ["cn=Counterparty Credit Policy,ou=Credit Risk,ou=Risk,o=Bank of Example@7"]
