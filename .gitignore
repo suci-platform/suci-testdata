@@ -7,3 +7,4 @@ downloads/
 *.nq.gz
 .idea/
 .vscode/
+.pytest_tmp/
