@@ -1,6 +1,10 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Test Data. Proprietary: see LICENSE. -->
 # Changelog
 
+## Sprint 11
+
+- PDF corpus (`pdf/`, written by `tools/generate_pdfs.py`): two pages of a policy, two columns, a table, six scripts, a font without widths, a scan, a scan between text pages, scripts and an attachment, an encrypted file. `golden.json` has the SHA-256 of the text Sūci Server's reader must give for each, its page ends, or the reason it is skipped.
+
 ## 0.1.0.dev0 (2026-12-18)
 
 - Test ontology (LinkML) and its ERM module.

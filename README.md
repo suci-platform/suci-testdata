@@ -18,6 +18,8 @@ explains how it is used.
 | `ontology/` | `suci-test.yaml`: policies, limits, controls, obligations, models, legal entities (LinkML; FIBO mappings). `suci-test-erm.yaml`: **enterprise risk management**: risk taxonomy, risks, risk appetite and KRIs, RCSA, lines of defence, issues, policy exceptions, loss events (mapped to DPV RISK, ODRL, SKOS) |
 | `bank-of-example/` | **Bank of Example**: fictional, versioned documents (`<volume>/@N.md`, frontmatter with the Call Number and Edition) built to carry the Sūci user journeys |
 | `bank-of-example/scenarios.yaml` | **Golden scenarios**: questions with known answers, as-of dates, readers and sources |
+| `pdf/` | **PDF corpus**: small files that each make one thing hard for a text reader, and `golden.json`, what Sūci Server's reader must answer. Copied to the server's tests; a new PDFBox version or reader needs new golden texts |
+| `tools/generate_pdfs.py` | Writes the PDF corpus, the same bytes on every run, from nothing but itself |
 | `sources/manifest.yaml` | Public ontologies, regulations, entity data and benchmarks: **downloaded, never committed**, pinned by SHA-256 |
 | `tools/fetch_sources.py` | Downloads the public sources into `downloads/` and pins their hashes |
 | `tools/generate_graph.py` | A deterministic, FIBO-shaped bank graph at any size, as N-Quads in named graphs |

@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import io
+import json
 from pathlib import Path
 
 import yaml
@@ -47,3 +48,13 @@ def test_the_manifest_is_complete():
     for s in sources:
         assert {"id", "kind", "title", "url", "licence", "verified"} <= set(s), s
         assert s["url"].startswith("https://"), s["id"]
+
+
+def test_the_pdf_corpus_is_what_its_tool_writes(tmp_path, monkeypatch):
+    monkeypatch.setattr("sys.argv", ["generate_pdfs.py", "--out", str(tmp_path)])
+    load("generate_pdfs").main()
+    made = {f.name: f.read_bytes() for f in tmp_path.iterdir()}
+    assert made == {f.name: f.read_bytes() for f in (ROOT / "pdf").glob("*.pdf")}
+    golden = json.loads((ROOT / "pdf/golden.json").read_text())["files"]
+    assert set(golden) == set(made)
+    assert all(("skipped" in g) != ("sha256" in g) for g in golden.values())
