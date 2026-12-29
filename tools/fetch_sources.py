@@ -24,13 +24,13 @@ FILE_SUFFIXES = (".zip", ".owl", ".ttl", ".json", ".pdf", ".xml", ".gz")
 
 
 def main(argv):
-    sources = yaml.safe_load(MANIFEST.read_text())["sources"]
+    sources = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["sources"]
     if "--list" in argv:
         for s in sources:
             print(f"{s['id']:14} {s['kind']:10} {'verified' if s['verified'] else 'VERIFY  '} {s['title']}")
         return 0
     wanted = set(argv) or {s["id"] for s in sources}
-    lock = yaml.safe_load(LOCK.read_text()) if LOCK.exists() else {}
+    lock = yaml.safe_load(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     lock = lock or {}
     OUT.mkdir(exist_ok=True)
     failed = 0
@@ -57,7 +57,7 @@ def main(argv):
         target.write_bytes(data)
         lock[s["id"]] = digest
         print(f"ok    {s['id']}: {len(data):,} bytes -> {target.relative_to(ROOT)}{'' if s['verified'] else '  (licence: verify)'}")
-    LOCK.write_text("# SHA-256 of each downloaded source, pinned on first download.\n" + yaml.safe_dump(lock, sort_keys=True))
+    LOCK.write_text("# SHA-256 of each downloaded source, pinned on first download.\n" + yaml.safe_dump(lock, sort_keys=True), encoding="utf-8")
     return 1 if failed else 0
 
 

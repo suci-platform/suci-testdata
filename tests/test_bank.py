@@ -15,7 +15,7 @@ CLASSIFICATIONS = {"PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"}
 def editions():
     out = {}
     for f in sorted(BANK.rglob("@*.md")):
-        text = f.read_text()
+        text = f.read_text(encoding="utf-8")
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
         assert m, f"{f}: no frontmatter"
         meta = yaml.safe_load(m.group(1))
@@ -47,7 +47,7 @@ def test_editions_of_a_volume_are_in_order_and_dated_forward():
 
 def test_scenarios_point_at_real_editions_with_the_expected_values():
     eds = editions()
-    scen = yaml.safe_load((BANK / "scenarios.yaml").read_text())["scenarios"]
+    scen = yaml.safe_load((BANK / "scenarios.yaml").read_text(encoding="utf-8"))["scenarios"]
     ids = [s["id"] for s in scen]
     assert len(ids) == len(set(ids))
     for s in scen:
@@ -67,7 +67,7 @@ def test_the_restricted_secret_exists_only_in_restricted_content():
 
 
 def test_the_desk_scoped_limits_break_the_ontology():
-    onto = yaml.safe_load((ROOT / "ontology/suci-test.yaml").read_text())
+    onto = yaml.safe_load((ROOT / "ontology/suci-test.yaml").read_text(encoding="utf-8"))
     scopes = set(onto["enums"]["LimitScope"]["permissible_values"])
     eds = editions()
     _, _, body = eds[("cn=FX Desk Limits,ou=Market Risk,ou=Risk,o=Bank of Example", 1)]
@@ -75,8 +75,8 @@ def test_the_desk_scoped_limits_break_the_ontology():
 
 
 def test_ontology_modules_name_only_what_they_define():
-    base = yaml.safe_load((ROOT / "ontology/suci-test.yaml").read_text())
-    erm = yaml.safe_load((ROOT / "ontology/suci-test-erm.yaml").read_text())
+    base = yaml.safe_load((ROOT / "ontology/suci-test.yaml").read_text(encoding="utf-8"))
+    erm = yaml.safe_load((ROOT / "ontology/suci-test-erm.yaml").read_text(encoding="utf-8"))
     known = set(base["classes"]) | set(base["enums"]) | set(erm["classes"]) | set(erm["enums"]) | {"string", "decimal", "date", "integer"}
     for mod in (base, erm):
         for cls, spec in mod["classes"].items():

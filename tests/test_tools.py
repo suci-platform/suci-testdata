@@ -42,7 +42,7 @@ def test_every_generated_line_is_a_quad_in_a_named_graph():
 
 
 def test_the_manifest_is_complete():
-    sources = yaml.safe_load((ROOT / "sources/manifest.yaml").read_text())["sources"]
+    sources = yaml.safe_load((ROOT / "sources/manifest.yaml").read_text(encoding="utf-8"))["sources"]
     ids = [s["id"] for s in sources]
     assert len(ids) == len(set(ids))
     for s in sources:
@@ -55,6 +55,6 @@ def test_the_pdf_corpus_is_what_its_tool_writes(tmp_path, monkeypatch):
     load("generate_pdfs").main()
     made = {f.name: f.read_bytes() for f in tmp_path.iterdir()}
     assert made == {f.name: f.read_bytes() for f in (ROOT / "pdf").glob("*.pdf")}
-    golden = json.loads((ROOT / "pdf/golden.json").read_text())["files"]
+    golden = json.loads((ROOT / "pdf/golden.json").read_text(encoding="utf-8"))["files"]
     assert set(golden) == set(made)
     assert all(("skipped" in g) != ("sha256" in g) for g in golden.values())
