@@ -74,6 +74,19 @@ def test_the_desk_scoped_limits_break_the_ontology():
     assert "| DESK |" in body and "DESK" not in scopes
 
 
+def test_only_the_desk_limits_have_front_matter_the_ontology_does_not_declare():
+    """The gate reads front matter only, and its shapes are closed: every key but `type` must be a slot of the document's class."""
+    mods = [yaml.safe_load((ROOT / f"ontology/{n}.yaml").read_text(encoding="utf-8")) for n in ("suci-test", "suci-test-erm")]
+    classes = {k: v for m in mods for k, v in m["classes"].items()}
+
+    def slots(name):
+        spec = classes[name]
+        return set(spec.get("slots", [])) | (slots(spec["is_a"]) if "is_a" in spec else set())
+
+    extra = {(cn.split(",")[0], k) for (cn, _), (_, meta, _) in editions().items() for k in set(meta) - {"type"} - slots(meta["type"])}
+    assert extra == {("cn=FX Desk Limits", "scope")}
+
+
 def test_ontology_modules_name_only_what_they_define():
     base = yaml.safe_load((ROOT / "ontology/suci-test.yaml").read_text(encoding="utf-8"))
     erm = yaml.safe_load((ROOT / "ontology/suci-test-erm.yaml").read_text(encoding="utf-8"))
