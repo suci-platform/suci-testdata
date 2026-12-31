@@ -6,7 +6,7 @@
 id: https://ns.suci.example/test/erm
 name: suci_test_erm
 title: Sūci test ontology, ERM module
-version: 0.1.0
+version: 0.2.0
 license: Proprietary (see LICENSE)
 prefixes:
   linkml: https://w3id.org/linkml/

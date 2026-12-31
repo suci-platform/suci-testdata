@@ -4,7 +4,7 @@
 id: https://ns.suci.example/test
 name: suci_test
 title: Sūci test ontology
-version: 0.1.0
+version: 0.2.0
 license: Proprietary (see LICENSE)
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -30,7 +30,7 @@ classes:
   Document:
     description: A governed document, held as Editions at a Call Number.
     abstract: true
-    slots: [title, owner, effective_from, classification]
+    slots: [title, owner, effective_from, classification, call_number, edition, note, change_note]
   Policy:
     is_a: Document
     description: A governing policy; it outranks procedures and handbooks when they disagree.
@@ -86,6 +86,10 @@ slots:
   title: {}
   owner: {range: Role}
   effective_from: {range: date}
+  call_number: {description: "The Call Number the document is held at, as its front matter writes it."}
+  edition: {range: integer, description: "The Edition number, as the front matter writes it."}
+  note: {description: "A remark on the document itself (every test document says it is fictional)."}
+  change_note: {description: "What changed in this Edition."}
   classification: {range: Classification}
   limits: {range: Limit, multivalued: true}
   approvers: {range: Role, multivalued: true}
